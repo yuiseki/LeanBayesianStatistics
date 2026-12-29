@@ -47,4 +47,20 @@ example {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq 
         (1 - Aᵀ * (A * Aᵀ + 1)⁻¹ * A) := by
   simpa using Gaussian.posterior_linearObservation_of_posDef 0 A PosSemidef.one PosDef.one
 
+/-- Three successes in ten trials turn a uniform prior into `Beta(4, 8)`. -/
+example : haveI := isProbabilityMeasureBeta one_pos one_pos
+    posterior (General.binomialKernel 10) (betaMeasure 1 1) 3 = betaMeasure 4 8 := by
+  have h := General.posterior_binomial_beta one_pos one_pos (show 3 ≤ 10 by norm_num)
+  norm_num at h
+  exact h
+
+/-- Choosing three experiments one at a time gives at least `1 − 1/e` of the information of
+any three. -/
+example {Θ ι β : Type*} [Fintype Θ] [Fintype ι] [DecidableEq ι] [Fintype β] {p : Θ → ℝ}
+    {L : ι → Θ → β → ℝ} (hp : Finite.IsPMF p) (hL : ∀ i θ, Finite.IsPMF (L i θ)) {G O : Finset ι}
+    (hG : Design.Greedy (Design.expectedInfo p L) (fun _ => True) G) (h : G.card = 3)
+    (hO : O.card = 3) :
+    (1 - Real.exp (-1)) * Design.expectedInfo p L O ≤ Design.expectedInfo p L G :=
+  Design.expectedInfo_greedy_bound hp hL hG (by omega) (by omega)
+
 end BayesianStatistics.Examples

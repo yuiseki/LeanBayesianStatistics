@@ -7,9 +7,15 @@ import LeanBayesianStatistics.Computation.Perturbation
 import LeanBayesianStatistics.Computation.Posterior
 import LeanBayesianStatistics.Computation.ProposeAccept
 import LeanBayesianStatistics.Computation.Support
+import LeanBayesianStatistics.Counterexamples.Design
 import LeanBayesianStatistics.Counterexamples.DoubleCounting
 import LeanBayesianStatistics.Counterexamples.Limits
 import LeanBayesianStatistics.Counterexamples.Provenance
+import LeanBayesianStatistics.Design.Entropy
+import LeanBayesianStatistics.Design.ExpectedInformation
+import LeanBayesianStatistics.Design.Submodular
+import LeanBayesianStatistics.Design.ValueOfInformation
+import LeanBayesianStatistics.Finite.Belief
 import LeanBayesianStatistics.Finite.ConditionalIndependence
 import LeanBayesianStatistics.Finite.Evidence
 import LeanBayesianStatistics.Finite.Filter
@@ -23,6 +29,8 @@ import LeanBayesianStatistics.Gaussian.Conditioning
 import LeanBayesianStatistics.Gaussian.Covariance
 import LeanBayesianStatistics.Gaussian.LinearModel
 import LeanBayesianStatistics.Gaussian.Precision
+import LeanBayesianStatistics.Gaussian.Shrinkage
+import LeanBayesianStatistics.General.Conjugate
 import LeanBayesianStatistics.General.Experiment
 import LeanBayesianStatistics.General.Filtering
 import LeanBayesianStatistics.General.Posterior

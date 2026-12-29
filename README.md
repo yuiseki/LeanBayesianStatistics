@@ -12,11 +12,12 @@ where they overlap:
 
 | Folder | Namespace | Content |
 | --- | --- | --- |
-| `Finite/` | `BayesianStatistics.Finite` | posterior and evidence, sequential and batch updating, conditional independence, provenance and fusion of evidence, Brier score, hidden Markov filtering and smoothing |
+| `Finite/` | `BayesianStatistics.Finite` | posterior and evidence, sequential and batch updating, conditional independence, provenance and fusion of evidence, Brier score, hidden Markov filtering and smoothing, beliefs in hypotheses, logarithmic score |
+| `Design/` | `BayesianStatistics.Design` | entropy and mutual information, expected information of experiments, submodularity and greedy selection, constrained design, value of information |
 | `Computation/` | `BayesianStatistics.Finite` | finite Markov chains, convergence in total variation, Metropolis–Hastings, Gibbs sampling, perturbation bounds, hard constraints |
-| `General/` | `BayesianStatistics.General` | statistical experiments and identifiability, Bayes' formula at atoms, filtering with kernels, Bayes estimation under squared error, conditional laws of `g(Y) + R` |
-| `Gaussian/` | `BayesianStatistics.Gaussian` | covariance matrices, conditioning, zeros of the precision matrix, the linear Gaussian model |
-| `Counterexamples/` | `BayesianStatistics.Counterexamples` | counting evidence twice, shared sources, wrong models, chains that do not converge |
+| `General/` | `BayesianStatistics.General` | statistical experiments and identifiability, Bayes' formula at atoms, filtering with kernels, Bayes estimation under squared error, conditional laws of `g(Y) + R`, beta–binomial and gamma–Poisson updating |
+| `Gaussian/` | `BayesianStatistics.Gaussian` | covariance matrices, conditioning, zeros of the precision matrix, the linear Gaussian model, shrinkage |
+| `Counterexamples/` | `BayesianStatistics.Counterexamples` | counting evidence twice, shared sources, wrong models, chains that do not converge, hypotheses without diminishing returns |
 
 ## Main theorems
 
@@ -38,6 +39,20 @@ where they overlap:
   another, also with singular covariances.
 - `Gaussian.condIndepFun_iff_precision_eq_zero`: conditional independence is a zero
   block of the precision matrix.
+
+Bayesian experimental design:
+
+- `Design.expectedInfo_isSubmodular`, `Design.expectedInfo_greedy_bound`: the expected
+  information of a set of experiments has diminishing returns, so choosing them one at a
+  time reaches at least `1 − 1/e` of the optimum.
+- `Design.constrained_greedy_bound`: greedy selection for information plus a weight on the
+  chance of at least one success, under limits per kind, reaches at least half.
+- `Design.informationValue_nonneg`, `Design.informationValue_eq_zero_of_plan`: information
+  is never harmful, and worth nothing if it cannot change the choice.
+- `Finite.sum_evidence_mul_belief`: the expected belief after an experiment is the belief
+  before it.
+- `Counterexamples.info_not_isSubmodular`: for the truth of a hypothesis, instead of the
+  parameter, the diminishing returns can fail.
 
 Theorems that join the levels:
 
@@ -79,6 +94,8 @@ three standard axioms (`LeanBayesianStatistics/Axioms.lean`).
 
 ## Documents
 
+- [docs/DESIGN.md](docs/DESIGN.md): formulas used in programs for experimental design, and
+  the theorems behind them.
 - [docs/PROVENANCE.md](docs/PROVENANCE.md): where each file comes from and what changed.
 - [docs/LIMITATIONS.md](docs/LIMITATIONS.md): what is not covered.
 - [docs/ROADMAP.md](docs/ROADMAP.md): what may come next.

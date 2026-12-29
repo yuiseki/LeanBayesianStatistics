@@ -2,12 +2,12 @@
 
 Known mathematics only. Nothing here is proved yet.
 
-1. **Information and experimental design**: expected information gain as mutual
-   information, its non-negativity, and the data processing inequality.
-2. **Linear Gaussian design**: the information gain as a log-determinant (D-optimality),
-   its monotonicity and submodularity, and the `1 − 1/e` bound for greedy selection.
-3. **Conjugate families**: beta–binomial, gamma–Poisson, normal with unknown variance.
+1. **Linear Gaussian design**: the information gain as a log-determinant (D-optimality),
+   and its monotonicity and submodularity.
+2. **Conjugate families**: normal with unknown variance (inverse chi-square).
+3. **Bandits**: Thompson sampling as probability matching; regret bounds.
 4. **Decision theory**: Bayes estimators for absolute and zero–one loss; admissibility.
 5. **Kalman filter**: iterate `Gaussian.posterior_linearObservation` along
    `General.filterStep`.
 6. **Asymptotics**: posterior consistency for finite parameter spaces.
+7. **Information on general spaces**: connect `Design.mutualInfo` with Mathlib's `klDiv`.

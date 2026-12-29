@@ -45,6 +45,13 @@ not dependencies. Later changes in the originals are not followed automatically.
 | `General/SquaredError.lean` | LeanStateEstimation/Optimality.lean and its Goal.lean |
 | `General/Translation.lean` | LeanSpatialStatistics/RandomField/ConditionalLaw.lean and Markov.lean |
 
+## New in this library
+
+`Design/`, `Counterexamples/Design.lean`, `Finite/Belief.lean`, `General/Conjugate.lean` and
+`Gaussian/Shrinkage.lean` were written here. The results are classical: Shannon's
+inequalities, Lindley's information of an experiment (1956), the greedy bounds of Nemhauser,
+Wolsey and Fisher (1978), and the value of information of Raiffa and Schlaifer (1961).
+
 ## Changes
 
 From LeanSymbolEmergence (written for Mathlib v4.34.0, built here with v4.35.0):

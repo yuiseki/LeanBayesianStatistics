@@ -15,5 +15,10 @@
 - `General/SquaredError.lean` covers squared error only, for square integrable states.
 - `Gaussian/LinearModel.lean` assumes known prior and noise covariances. Unknown
   variances and hierarchical models are not covered.
+- `Design` treats finitely many parameters, results and experiments. The guarantees for
+  greedy selection concern the information about the parameter, not about a hypothesis; see
+  `Counterexamples/Design.lean` and [DESIGN.md](DESIGN.md).
+- `Finite.discard_error` and `Finite.adopt_error` are probabilities under the prior and the
+  model, not error rates for a fixed parameter.
 - A correct posterior says nothing about whether the model is right; see
   `Counterexamples/Limits.lean`.
