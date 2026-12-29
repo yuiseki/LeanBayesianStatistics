@@ -47,10 +47,14 @@ not dependencies. Later changes in the originals are not followed automatically.
 
 ## New in this library
 
-`Design/`, `Counterexamples/Design.lean`, `Finite/Belief.lean`, `General/Conjugate.lean` and
-`Gaussian/Shrinkage.lean` were written here. The results are classical: Shannon's
+`Design/`, `Counterexamples/Design.lean`, `Counterexamples/Thompson.lean`,
+`Finite/Belief.lean`, `Finite/Pinsker.lean`, `General/Conjugate.lean`, `General/Gibbs.lean`,
+`General/Ergodic.lean`, `Gaussian/Shrinkage.lean` and `Gaussian/GibbsSampler.lean` were
+written here. The results are classical: Shannon's
 inequalities, Lindley's information of an experiment (1956), the greedy bounds of Nemhauser,
-Wolsey and Fisher (1978), and the value of information of Raiffa and Schlaifer (1961).
+Wolsey and Fisher (1978), the value of information of Raiffa and Schlaifer (1961), the
+regret bound of Russo and Van Roy (2016), and Harris' theorem in the proof of Hairer and
+Mattingly (2011).
 
 ## Changes
 

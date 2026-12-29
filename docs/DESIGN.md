@@ -46,6 +46,17 @@ each weight it tries.
 | An upper limit for what an experiment can be worth | `Design.informationValue_le_perfect` |
 | No value if the later choice stays the same | `Design.informationValue_eq_zero_of_plan` |
 
+## Playing arms (Thompson sampling)
+
+| In a program | Theorem |
+| --- | --- |
+| The share of draws in which an arm is the best, ties shared equally | `Design.shareTies`, `Design.drawProb`; they add up to one by `Design.isPMF_drawProb` |
+| Draw one parameter from the belief, play its best arm, update, repeat | `Design.thompson_regret_le`, `Design.thompson_regret_le_log_card` |
+| Rank the arms by the probability of being the best and always play the first | no guarantee: `Counterexamples.favourite_regret` loses `4/25` in every round |
+
+The bound assumes one play at a time with the belief updated after each play. Several plays
+before the results arrive are not covered.
+
 ## Updating beliefs
 
 | In a program | Theorem |
@@ -57,14 +68,27 @@ each weight it tries.
 | Success counts with a beta prior, event counts with a gamma prior | `General.posterior_binomial_beta`, `General.posterior_poisson_gamma` |
 | Cumulative counts instead of daily increments | `General.posterior_binomial_beta_two`, `General.posterior_poisson_gamma_two` |
 | Pulling groups with little data towards the overall mean | `Gaussian.posterior_shrinkage`, `Gaussian.shrink_eq` |
-| The coefficient step of a Gibbs sampler for linear regression | `Gaussian.posterior_linearObservation` |
+
+## Gibbs sampling
+
+| In a program | Theorem |
+| --- | --- |
+| Drawing latent values for censored observations, then the parameters | `General.gibbs_isReversible`, `General.gibbs_invariant` |
+| Updating one block and leaving the rest | `General.blockGibbs_invariant`, `General.blockGibbs_keeps` |
+| Running through all blocks in turn | `General.scan_invariant` |
+| The coefficient step for linear regression | `Gaussian.posterior_linearObservation` |
+| Forgetting the starting point | `General.gibbs_doeblin_convergence`, `General.harris_convergence` under their conditions |
+
+Invariance holds without further conditions. Convergence needs a drift and a common part of the
+transitions. They are verified here for normal chains (`Gaussian.autoregression_tendsto`), not
+for regression with censored values and learned variances.
 
 ## Not covered
 
 - Sampling error. Programs replace the belief by posterior draws; the theorems are about the
   belief itself.
-- Learned variances, censored observations, and the convergence of Gibbs samplers on
-  continuous spaces.
+- The closed forms of the steps for learned variances and censored observations, and the
+  convergence conditions for a sampler that uses them.
 - Orders and time windows, which are not matroid constraints.
-- Thompson sampling and regret.
+- Thompson sampling with infinitely many parameters or results, or with delayed results.
 - Whether the model is right.

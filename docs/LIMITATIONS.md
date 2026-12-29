@@ -1,7 +1,10 @@
 # Limitations
 
-- `Finite` and `Computation` treat finite state spaces only. There is no convergence
-  theorem for Markov chains on general spaces.
+- `Finite` and `Computation` treat finite state spaces only. On general spaces,
+  `General/Ergodic.lean` proves convergence under Doeblin's or Harris' condition; the
+  conditions must be verified for each sampler.
+- `Design/Thompson.lean` treats finitely many parameters, arms and results, with rewards in
+  `[0, 1]`. The regret is an average over the prior, not a bound for each parameter.
 - `x / 0 = 0` in Lean, so `Finite.posterior` is the zero function when the evidence is
   zero. Theorems that need a positive evidence say so, and
   `not_isPMF_posterior_of_evidence_eq_zero` states what happens otherwise.

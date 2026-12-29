@@ -13,11 +13,11 @@ where they overlap:
 | Folder | Namespace | Content |
 | --- | --- | --- |
 | `Finite/` | `BayesianStatistics.Finite` | posterior and evidence, sequential and batch updating, conditional independence, provenance and fusion of evidence, Brier score, hidden Markov filtering and smoothing, beliefs in hypotheses, logarithmic score |
-| `Design/` | `BayesianStatistics.Design` | entropy and mutual information, expected information of experiments, submodularity and greedy selection, constrained design, value of information |
+| `Design/` | `BayesianStatistics.Design` | Thompson sampling, entropy and mutual information, expected information of experiments, submodularity and greedy selection, constrained design, value of information |
 | `Computation/` | `BayesianStatistics.Finite` | finite Markov chains, convergence in total variation, Metropolis–Hastings, Gibbs sampling, perturbation bounds, hard constraints |
-| `General/` | `BayesianStatistics.General` | statistical experiments and identifiability, Bayes' formula at atoms, filtering with kernels, Bayes estimation under squared error, conditional laws of `g(Y) + R`, beta–binomial and gamma–Poisson updating |
-| `Gaussian/` | `BayesianStatistics.Gaussian` | covariance matrices, conditioning, zeros of the precision matrix, the linear Gaussian model, shrinkage |
-| `Counterexamples/` | `BayesianStatistics.Counterexamples` | counting evidence twice, shared sources, wrong models, chains that do not converge, hypotheses without diminishing returns |
+| `General/` | `BayesianStatistics.General` | statistical experiments and identifiability, Bayes' formula at atoms, filtering with kernels, Bayes estimation under squared error, conditional laws of `g(Y) + R`, beta–binomial and gamma–Poisson updating, Gibbs sampling and data augmentation, convergence of samplers |
+| `Gaussian/` | `BayesianStatistics.Gaussian` | covariance matrices, conditioning, zeros of the precision matrix, the linear Gaussian model, shrinkage, a Gibbs sampler on an unbounded space |
+| `Counterexamples/` | `BayesianStatistics.Counterexamples` | counting evidence twice, shared sources, wrong models, chains that do not converge, hypotheses without diminishing returns, always playing the favourite arm |
 
 ## Main theorems
 
@@ -53,6 +53,23 @@ Bayesian experimental design:
   before it.
 - `Counterexamples.info_not_isSubmodular`: for the truth of a hypothesis, instead of the
   parameter, the diminishing returns can fail.
+
+Thompson sampling:
+
+- `Design.thompson_regret_le`: in `n` rounds with `|A|` arms the expected loss is at most
+  `√(|A| n H / 2)`, where `H` is the entropy of the best arm (Russo and Van Roy).
+- `Design.regret_sq_le_information`: a round that loses much also teaches much.
+- `Counterexamples.favourite_regret`: always playing the arm that is most probably the best
+  can lose the same amount in every round.
+
+Gibbs sampling on general spaces:
+
+- `General.gibbs_isReversible`, `General.blockGibbs_invariant`, `General.scan_invariant`:
+  data augmentation, block updates and scans keep the target law.
+- `General.doeblin_convergence`, `General.harris_convergence`: geometric convergence, also on
+  unbounded spaces when a drift condition holds.
+- `Gaussian.bivariateGibbs_tendsto`: the Gibbs sampler for a correlated normal pair converges
+  from every start.
 
 Theorems that join the levels:
 
