@@ -246,32 +246,33 @@ theorem gap_le_one [Nonempty A] (hl : ∀ a, IsPMF (l a)) (hr : ∀ y, r y ∈ S
   rw [gap, ← hb]
   linarith
 
-/-- **The regret of UCB1 without reference to the gaps.**  The loss per round vanishes, uniformly
-over all bandits with rewards in `[0, 1]`. -/
-theorem ucb_regret_le_sqrt [Nonempty A] (hπ : IsPolicy π) (hu : IsUCB r π)
-    (hl : ∀ a, IsPMF (l a)) (hr : ∀ y, r y ∈ Set.Icc 0 1) (n : ℕ) :
-    regret π l r n ≤ √(8 * Fintype.card A * n * Real.log n) + 7 / 2 * Fintype.card A := by
-  set N : A → ℝ := fun a => play π l (fun h => (pulls a h : ℝ)) n [] with hN
+/-- A logarithmic bound for the number of plays of each bad arm gives a bound for the regret that
+does not depend on the gaps. -/
+theorem regret_le_sqrt_of_pulls_le [Nonempty A] (hπ : IsPolicy π) (hl : ∀ a, IsPMF (l a))
+    (hr : ∀ y, r y ∈ Set.Icc 0 1) (n : ℕ) {C : ℝ} (hC : 0 ≤ C)
+    (hN : ∀ a, 0 < gap l r a → play π l (fun h => (pulls a h : ℝ)) n [] ≤
+      8 * Real.log n / gap l r a ^ 2 + C) :
+    regret π l r n ≤ √(8 * Fintype.card A * n * Real.log n) + C * Fintype.card A := by
+  set N : A → ℝ := fun a => play π l (fun h => (pulls a h : ℝ)) n [] with hNd
   have hN0 : ∀ a, 0 ≤ N a := fun a => play_nonneg hπ hl (fun h => Nat.cast_nonneg _) n _
   have hL := Real.log_natCast_nonneg n
-  have h1 : ∀ a, gap l r a * N a ≤ √(8 * Real.log n) * √(N a) + 7 / 2 := by
+  have h1 : ∀ a, gap l r a * N a ≤ √(8 * Real.log n) * √(N a) + C := by
     intro a
     rcases (gap_nonneg l r a).eq_or_lt with h0 | h0
     · rw [← h0, zero_mul]; positivity
-    have h2 := ucb_pulls_le hπ hu hl hr h0 n
-    have h3 : gap l r a * (N a - 7 / 2) ≤ √(8 * Real.log n) * √(N a) := by
-      rcases le_total (N a) (7 / 2) with h4 | h4
+    have h2 : N a ≤ _ := hN a h0
+    have h3 : gap l r a * (N a - C) ≤ √(8 * Real.log n) * √(N a) := by
+      rcases le_total (N a) C with h4 | h4
       · exact (mul_nonpos_of_nonneg_of_nonpos h0.le (by linarith)).trans (by positivity)
       · rw [← Real.sqrt_mul (by positivity)]
         refine Real.le_sqrt_of_sq_le ?_
-        have h5 : gap l r a ^ 2 * (N a - 7 / 2) ≤ 8 * Real.log n := by
-          have : N a - 7 / 2 ≤ 8 * Real.log n / gap l r a ^ 2 := by linarith
+        have h5 : gap l r a ^ 2 * (N a - C) ≤ 8 * Real.log n := by
+          have : N a - C ≤ 8 * Real.log n / gap l r a ^ 2 := by linarith
           rwa [le_div_iff₀ (by positivity), mul_comm] at this
-        calc (gap l r a * (N a - 7 / 2)) ^ 2 =
-              gap l r a ^ 2 * (N a - 7 / 2) * (N a - 7 / 2) := by ring
+        calc (gap l r a * (N a - C)) ^ 2 = gap l r a ^ 2 * (N a - C) * (N a - C) := by ring
           _ ≤ 8 * Real.log n * N a :=
               mul_le_mul h5 (by linarith) (by linarith) (by positivity)
-    linarith [gap_le_one hl hr a]
+    nlinarith [gap_le_one hl hr a]
   rw [regret_eq_sum_gap hπ hl]
   refine (sum_le_sum fun a _ => h1 a).trans ?_
   rw [sum_add_distrib, ← mul_sum, sum_const, card_univ, nsmul_eq_mul, mul_comm (Fintype.card A : ℝ)]
@@ -280,11 +281,18 @@ theorem ucb_regret_le_sqrt [Nonempty A] (hπ : IsPolicy π) (hu : IsUCB r π)
     refine Real.le_sqrt_of_sq_le ?_
     have := sq_sum_le_card_mul_sum_sq (s := univ) (f := fun a => √(N a))
     simp only [Real.sq_sqrt (hN0 _), card_univ] at this
-    rwa [hN, sum_play_pulls hπ hl] at this
+    rwa [hNd, sum_play_pulls hπ hl] at this
   refine (mul_le_mul_of_nonneg_left h6 (Real.sqrt_nonneg _)).trans_eq ?_
   rw [← Real.sqrt_mul (by positivity)]
   congr 1
   ring
+
+/-- **The regret of UCB1 without reference to the gaps.**  The loss per round vanishes, uniformly
+over all bandits with rewards in `[0, 1]`. -/
+theorem ucb_regret_le_sqrt [Nonempty A] (hπ : IsPolicy π) (hu : IsUCB r π)
+    (hl : ∀ a, IsPMF (l a)) (hr : ∀ y, r y ∈ Set.Icc 0 1) (n : ℕ) :
+    regret π l r n ≤ √(8 * Fintype.card A * n * Real.log n) + 7 / 2 * Fintype.card A :=
+  regret_le_sqrt_of_pulls_le hπ hl hr n (by norm_num) fun _ ha => ucb_pulls_le hπ hu hl hr ha n
 
 /-! ## The algorithm exists -/
 

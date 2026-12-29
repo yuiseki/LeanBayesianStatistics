@@ -23,6 +23,20 @@ it fails: `Counterexamples.info_not_isSubmodular` gives two experiments that tea
 alone and settle the hypothesis together. A greedy program that ranks by information about
 hypotheses can miss such pairs. The information about the parameter does not.
 
+## Batches in several stages
+
+| In a program | Theorem |
+| --- | --- |
+| A batch as one experiment with a list of results | `Design.batchLik`; its information is the expected fall of the entropy of the belief by `Design.gain_batchLik` |
+| Choose a batch greedily, wait for the results, update, choose the next batch | in each stage at least `1 − 1/e` of the best batch for the current belief: `Design.gain_greedy_bound` |
+| Adding up the information of the stages | `Design.gain_union`; never more than the entropy of the prior by `Design.stagedInfo_le` |
+| Splitting a batch in two and choosing the second part later | never worse: `Design.gain_union_le_two_stage` |
+| Scoring each experiment alone and taking the top of the list | no guarantee: `Counterexamples.ranking_info` gets one bit instead of two |
+
+The guarantee is per stage. How far a sequence of greedy batches is from the best adaptive plan
+is not covered; `Counterexamples.batch_info` and `Counterexamples.adaptive_info` show that a
+single batch can teach less than an adaptive plan of the same size.
+
 ## Constraints
 
 | In a program | Theorem |
@@ -56,12 +70,18 @@ each weight it tries.
 
 | Average so far plus `√(2 log k / s)` as the index of an arm (UCB1) | `Bandit.ucb_regret_le`, `Bandit.ucb_regret_le_sqrt`; the interval fails rarely by `Bandit.play_miss_le` |
 | Always play the arm with the best average so far | no guarantee: `Counterexamples.greedy_regret_ge` loses at least `(n − 2) / 16` in `n` rounds |
+| Play while the results of the last `d` rounds are missing | `Bandit.delayed_ucb_regret_le_sqrt`: `7/2 d \|A\|` more; at least `d / 8` is unavoidable by `Bandit.delay_regret_ge` |
+| Choose `B` plays at once | `Bandit.batched_ucb_regret_le_sqrt` for UCB1, `Design.batch_thompson_regret_le` for Thompson sampling |
+| Forget old results every `W` rounds because the chances change | `Bandit.restart_regret_le`, `Bandit.restart_ucb_regret_le`; with delay as well `Bandit.restart_delayed_ucb_regret_le` |
 | Any other rule | `Bandit.exists_regret_ge`: some bandit costs it at least `√(\|A\| n) / 24` |
 
 The bound for Thompson sampling is an average over the prior. The bounds for UCB1 hold for each
-parameter and use no prior. All of them assume one play at a time, with the result seen before the
-next play, and chances that do not change over time. Several plays before the results arrive are
-not covered.
+parameter and use no prior. Without the rows on delay, batches and forgetting, they assume one play at a time, with the
+result seen before the next play, and chances that do not change over time.
+
+The delay may vary, but the results arrive in the order of the plays, and the delay does not depend
+on them. The constants are far from tight, so the bounds show how the loss grows and are not
+forecasts for small `n`.
 
 ## Updating beliefs
 
@@ -96,5 +116,5 @@ for regression with censored values and learned variances.
 - The closed forms of the steps for learned variances and censored observations, and the
   convergence conditions for a sampler that uses them.
 - Orders and time windows, which are not matroid constraints.
-- Thompson sampling with infinitely many parameters or results, or bandits with delayed results.
+- Thompson sampling with infinitely many parameters or results, or results that arrive out of order.
 - Whether the model is right.

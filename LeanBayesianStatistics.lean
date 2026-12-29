@@ -1,4 +1,6 @@
+import LeanBayesianStatistics.Bandit.Delay
 import LeanBayesianStatistics.Bandit.LowerBound
+import LeanBayesianStatistics.Bandit.Nonstationary
 import LeanBayesianStatistics.Bandit.Play
 import LeanBayesianStatistics.Bandit.Prior
 import LeanBayesianStatistics.Bandit.UCB
@@ -11,12 +13,15 @@ import LeanBayesianStatistics.Computation.Perturbation
 import LeanBayesianStatistics.Computation.Posterior
 import LeanBayesianStatistics.Computation.ProposeAccept
 import LeanBayesianStatistics.Computation.Support
+import LeanBayesianStatistics.Counterexamples.Batch
 import LeanBayesianStatistics.Counterexamples.Design
 import LeanBayesianStatistics.Counterexamples.DoubleCounting
 import LeanBayesianStatistics.Counterexamples.Greedy
 import LeanBayesianStatistics.Counterexamples.Limits
 import LeanBayesianStatistics.Counterexamples.Provenance
 import LeanBayesianStatistics.Counterexamples.Thompson
+import LeanBayesianStatistics.Design.Batch
+import LeanBayesianStatistics.Design.BatchThompson
 import LeanBayesianStatistics.Design.Entropy
 import LeanBayesianStatistics.Design.ExpectedInformation
 import LeanBayesianStatistics.Design.Submodular

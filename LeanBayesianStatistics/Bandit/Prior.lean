@@ -57,25 +57,6 @@ theorem isPolicy_beliefPolicy {act : (Θ → ℝ) → A → ℝ} (hact : ∀ q, 
 /-- The bandit with the parameter `θ`. -/
 def bandit (L : A → Θ → Y → ℝ) (θ : Θ) (a : A) (y : Y) : ℝ := L a θ y
 
-/-- The loss of the choices in a history. -/
-noncomputable def loss (l : A → Y → ℝ) (r : Y → ℝ) (h : List (A × Y)) : ℝ :=
-  (h.map fun x => gap l r x.1).sum
-
-theorem loss_eq_sum [DecidableEq A] (l : A → Y → ℝ) (r : Y → ℝ) (h : List (A × Y)) :
-    loss l r h = ∑ a, gap l r a * pulls a h := by
-  induction h with
-  | nil => simp [loss, pulls]
-  | cons x h ih =>
-    simp only [loss, List.map_cons, List.sum_cons] at ih ⊢
-    rw [ih]
-    simp [pulls, mul_add, sum_add_distrib, add_comm]
-
-theorem regret_eq_play_loss {π : List (A × Y) → A → ℝ} {l : A → Y → ℝ} (hπ : IsPolicy π)
-    (hl : ∀ a, IsPMF (l a)) (n : ℕ) : regret π l r n = play π l (loss l r) n [] := by
-  classical
-  rw [regret_eq_sum_gap hπ hl, show loss l r = _ from funext (loss_eq_sum l r), play_sum]
-  simp only [play_const_mul]
-
 /-- The loss of a round against the best arms is the expected gap. -/
 theorem design_regret_eq [Nonempty A] {α : A → ℝ} (hα : IsPMF α) :
     Design.regret α (fun θ => shareTies fun a => armMean L r a θ) L r p =

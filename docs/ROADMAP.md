@@ -11,5 +11,6 @@ Known mathematics only. Nothing here is proved yet.
    `General.filterStep`.
 6. **Asymptotics**: posterior consistency for finite parameter spaces.
 7. **Bandits**: adversarial rewards (EXP3), the asymptotic lower bound of Lai and Robbins,
-   delayed and batched results, linear bandits, the Gittins index, best-arm identification.
-8. **Information on general spaces**: connect `Design.mutualInfo` with Mathlib's `klDiv`.
+   results out of order, slow drift (variation budgets, sliding windows), linear bandits, the Gittins index, best-arm identification.
+8. **Adaptive design**: greedy batches against the best adaptive plan (adaptive submodularity).
+9. **Information on general spaces**: connect `Design.mutualInfo` with Mathlib's `klDiv`.

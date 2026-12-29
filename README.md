@@ -13,12 +13,12 @@ where they overlap:
 | Folder | Namespace | Content |
 | --- | --- | --- |
 | `Finite/` | `BayesianStatistics.Finite` | posterior and evidence, sequential and batch updating, conditional independence, provenance and fusion of evidence, Brier score, hidden Markov filtering and smoothing, beliefs in hypotheses, logarithmic score |
-| `Design/` | `BayesianStatistics.Design` | Thompson sampling, entropy and mutual information, expected information of experiments, submodularity and greedy selection, constrained design, value of information |
-| `Bandit/` | `BayesianStatistics.Bandit` | multi-armed bandits: regret decomposition, UCB1, the minimax lower bound, rules on beliefs as policies |
+| `Design/` | `BayesianStatistics.Design` | Thompson sampling, entropy and mutual information, expected information of experiments, submodularity and greedy selection, constrained design, batches in several stages, value of information |
+| `Bandit/` | `BayesianStatistics.Bandit` | multi-armed bandits: regret decomposition, UCB1, the minimax lower bound, rules on beliefs as policies, delayed and batched feedback, bandits that change over time |
 | `Computation/` | `BayesianStatistics.Finite` | finite Markov chains, convergence in total variation, Metropolis–Hastings, Gibbs sampling, perturbation bounds, hard constraints |
 | `General/` | `BayesianStatistics.General` | statistical experiments and identifiability, Bayes' formula at atoms, filtering with kernels, Bayes estimation under squared error, conditional laws of `g(Y) + R`, beta–binomial and gamma–Poisson updating, Gibbs sampling and data augmentation, convergence of samplers |
 | `Gaussian/` | `BayesianStatistics.Gaussian` | covariance matrices, conditioning, zeros of the precision matrix, the linear Gaussian model, shrinkage, a Gibbs sampler on an unbounded space |
-| `Counterexamples/` | `BayesianStatistics.Counterexamples` | counting evidence twice, shared sources, wrong models, chains that do not converge, hypotheses without diminishing returns, always playing the favourite arm, greedy play |
+| `Counterexamples/` | `BayesianStatistics.Counterexamples` | counting evidence twice, shared sources, wrong models, chains that do not converge, hypotheses without diminishing returns, always playing the favourite arm, greedy play, batches filled with copies |
 
 ## Main theorems
 
@@ -55,10 +55,22 @@ Bayesian experimental design:
 - `Counterexamples.info_not_isSubmodular`: for the truth of a hypothesis, instead of the
   parameter, the diminishing returns can fail.
 
+Batches of experiments:
+
+- `Design.gain_union`: two batches together teach what the first teaches plus what the second
+  is expected to teach with the updated belief.
+- `Design.gain_union_le_two_stage`: splitting a batch in two stages never hurts.
+- `Design.gain_greedy_bound`: greedy selection inside a batch reaches at least `1 − 1/e` of
+  the best batch for the belief of that stage.
+- `Counterexamples.ranking_info`, `Counterexamples.adaptive_info`: ranking experiments one by
+  one can fill a batch with copies, and a batch can teach less than the same number of
+  experiments chosen one after the other.
+
 Thompson sampling:
 
 - `Design.thompson_regret_le`: in `n` rounds with `|A|` arms the expected loss is at most
   `√(|A| n H / 2)`, where `H` is the entropy of the best arm (Russo and Van Roy).
+- `Design.batch_thompson_regret_le`: in batches of `B` the bound grows by a factor `√B`.
 - `Design.regret_sq_le_information`: a round that loses much also teaches much.
 - `Counterexamples.favourite_regret`: always playing the arm that is most probably the best
   can lose the same amount in every round.
@@ -73,6 +85,12 @@ Multi-armed bandits, for policies that may use the whole history:
   loses at least `√(|A| n) / 24`.
 - `Bandit.cumRegret_eq_sum_regret`, `Bandit.cumRegret_ge`: rules on beliefs are policies, and
   Thompson sampling is optimal up to a factor of order `√(log |A|)`.
+- `Bandit.delayed_ucb_regret_le_sqrt`, `Bandit.batched_ucb_regret_le_sqrt`: if the last `d`
+  rounds are unknown, the bound for UCB1 grows only by the additive term `7/2 d |A|`.
+  `Bandit.delay_regret_ge`: a loss of `d / 8` is unavoidable.
+- `Bandit.restart_regret_le`: forgetting everything every `W` rounds copes with changes at
+  unknown times, at a cost of `W` for each change. `Bandit.change_regret_ge`: without a limit
+  on the changes, every policy loses a constant amount per round.
 - `Counterexamples.greedy_regret_ge`: playing the arm with the best average so far can lose a
   constant amount in every round.
 

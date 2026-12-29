@@ -120,6 +120,10 @@ def total (r : Y → ℝ) (h : List (A × Y)) : ℝ := (h.map fun x => r x.2).su
 noncomputable def regret (π : List (A × Y) → A → ℝ) (l : A → Y → ℝ) (r : Y → ℝ) (n : ℕ) : ℝ :=
   n * best l r - play π l (total r) n []
 
+/-- The loss of the choices in a history. -/
+noncomputable def loss (l : A → Y → ℝ) (r : Y → ℝ) (h : List (A × Y)) : ℝ :=
+  (h.map fun x => gap l r x.1).sum
+
 theorem mean_le_best (l : A → Y → ℝ) (r : Y → ℝ) (a : A) : mean l r a ≤ best l r :=
   le_ciSup (f := mean l r) (Set.finite_range _).bddAbove a
 
@@ -164,6 +168,12 @@ theorem sum_play_pulls (hπ : IsPolicy π) (hl : ∀ a, IsPMF (l a)) (n : ℕ) :
   · refine (play_const hπ hl (n : ℝ) n []).symm.trans_le (play_mono hπ hl n [] fun h hh => ?_)
     rw [← Nat.cast_sum, sum_pulls, hh]; simp
 
+/-- One more round adds the probability of playing `b`. -/
+theorem round_pulls (hπ : IsPolicy π) (hl : ∀ a, IsPMF (l a)) (b : A) (h : List (A × Y)) :
+    ∑ a, π h a * ∑ y, l a y * (pulls b ((a, y) :: h) : ℝ) = pulls b h + π h b := by
+  simp only [pulls, Nat.cast_add, mul_add, sum_add_distrib, round_const hπ hl]
+  simp [(hl _).2]
+
 /-- **Wald's identity**: each play of `a` is worth its mean, although the policy looks at the
 rewards. -/
 theorem play_total (hπ : IsPolicy π) (hl : ∀ a, IsPMF (l a)) (n : ℕ) :
@@ -176,11 +186,7 @@ theorem play_total (hπ : IsPolicy π) (hl : ∀ a, IsPMF (l a)) (n : ℕ) :
       simp only [total, List.map_cons, List.sum_cons, mul_add, sum_add_distrib, round_const hπ hl]
       rw [add_comm]
       exact congrArg _ (sum_congr rfl fun a _ => mul_comm _ _)
-    have e2 : ∀ b h, ∑ a, π h a * ∑ y, l a y * (pulls b ((a, y) :: h) : ℝ) =
-        pulls b h + π h b := fun b h => by
-      simp only [pulls, Nat.cast_add, mul_add, sum_add_distrib, round_const hπ hl]
-      simp [(hl _).2]
-    simp only [play_succ, e1, e2, play_add, play_sum, play_const_mul, ih, mul_add,
+    simp only [play_succ, e1, round_pulls hπ hl, play_add, play_sum, play_const_mul, ih, mul_add,
       sum_add_distrib]
 
 /-- **The regret decomposition.** -/
@@ -197,6 +203,23 @@ theorem regret_nonneg (hπ : IsPolicy π) (hl : ∀ a, IsPMF (l a)) (n : ℕ) : 
   rw [regret_eq_sum_gap hπ hl]
   exact sum_nonneg fun a _ => mul_nonneg (gap_nonneg l r a)
     (play_nonneg hπ hl (fun h => Nat.cast_nonneg _) n _)
+
+theorem loss_eq_sum (l : A → Y → ℝ) (r : Y → ℝ) (h : List (A × Y)) :
+    loss l r h = ∑ a, gap l r a * pulls a h := by
+  induction h with
+  | nil => simp [loss, pulls]
+  | cons x h ih =>
+    simp only [loss, List.map_cons, List.sum_cons] at ih ⊢
+    rw [ih]
+    simp [pulls, mul_add, sum_add_distrib, add_comm]
+
+omit [DecidableEq A] in
+/-- The regret is the expected loss of the choices. -/
+theorem regret_eq_play_loss (hπ : IsPolicy π)
+    (hl : ∀ a, IsPMF (l a)) (n : ℕ) : regret π l r n = play π l (loss l r) n [] := by
+  classical
+  rw [regret_eq_sum_gap hπ hl, show loss l r = _ from funext (loss_eq_sum l r), play_sum]
+  simp only [play_const_mul]
 
 /-! ## Concentration under a policy that looks at the results -/
 

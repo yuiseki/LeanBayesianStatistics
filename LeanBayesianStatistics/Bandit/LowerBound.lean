@@ -221,14 +221,16 @@ theorem best_hidden (h0 : 0 ≤ ε) (i : A) : best (hidden ε i) coinReward = 1 
   · refine le_trans (le_of_eq ?_) (mean_le_best _ _ i)
     simp [mean_hidden]
 
+theorem gap_hidden (h0 : 0 ≤ ε) (i a : A) :
+    gap (hidden ε i) coinReward a = ε - if a = i then ε else 0 := by
+  rw [gap, best_hidden h0, mean_hidden]; ring
+
 theorem regret_hidden {π : List (A × Bool) → A → ℝ} (hπ : IsPolicy π) (h0 : 0 ≤ ε)
     (h1 : ε < 1 / 2) (i : A) (n : ℕ) : regret π (hidden ε i) coinReward n =
       ε * (n - play π (hidden ε i) (fun h => (pulls i h : ℝ)) n []) := by
   have hl := isPMF_hidden h0 h1 i
-  have e : ∀ a, gap (hidden ε i) coinReward a = ε - if a = i then ε else 0 := fun a => by
-    rw [gap, best_hidden h0, mean_hidden]; ring
   rw [regret_eq_sum_gap hπ hl]
-  simp only [e, sub_mul, sum_sub_distrib, ← mul_sum, sum_play_pulls hπ hl]
+  simp only [gap_hidden h0, sub_mul, sum_sub_distrib, ← mul_sum, sum_play_pulls hπ hl]
   simp
   ring
 
