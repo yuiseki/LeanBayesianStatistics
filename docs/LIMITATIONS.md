@@ -1,0 +1,19 @@
+# Limitations
+
+- `Finite` and `Computation` treat finite state spaces only. There is no convergence
+  theorem for Markov chains on general spaces.
+- `x / 0 = 0` in Lean, so `Finite.posterior` is the zero function when the evidence is
+  zero. Theorems that need a positive evidence say so, and
+  `not_isPMF_posterior_of_evidence_eq_zero` states what happens otherwise.
+- The convergence theorems of `Computation` do not give practical bounds on the number of
+  steps for a given model.
+- Mathlib's `posterior` is defined up to null sets of the law of the observations, so
+  `General` and `Gaussian` statements hold for almost every observation, except at
+  observations of positive probability.
+- `General.bayesRisk_eq_of_mutual_postprocess` is one direction of Blackwell's theorem.
+  The converse is not proved.
+- `General/SquaredError.lean` covers squared error only, for square integrable states.
+- `Gaussian/LinearModel.lean` assumes known prior and noise covariances. Unknown
+  variances and hierarchical models are not covered.
+- A correct posterior says nothing about whether the model is right; see
+  `Counterexamples/Limits.lean`.
