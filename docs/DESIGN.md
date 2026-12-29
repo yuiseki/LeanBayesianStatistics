@@ -46,7 +46,7 @@ each weight it tries.
 | An upper limit for what an experiment can be worth | `Design.informationValue_le_perfect` |
 | No value if the later choice stays the same | `Design.informationValue_eq_zero_of_plan` |
 
-## Playing arms (Thompson sampling)
+## Playing arms (multi-armed bandits)
 
 | In a program | Theorem |
 | --- | --- |
@@ -54,8 +54,14 @@ each weight it tries.
 | Draw one parameter from the belief, play its best arm, update, repeat | `Design.thompson_regret_le`, `Design.thompson_regret_le_log_card` |
 | Rank the arms by the probability of being the best and always play the first | no guarantee: `Counterexamples.favourite_regret` loses `4/25` in every round |
 
-The bound assumes one play at a time with the belief updated after each play. Several plays
-before the results arrive are not covered.
+| Average so far plus `√(2 log k / s)` as the index of an arm (UCB1) | `Bandit.ucb_regret_le`, `Bandit.ucb_regret_le_sqrt`; the interval fails rarely by `Bandit.play_miss_le` |
+| Always play the arm with the best average so far | no guarantee: `Counterexamples.greedy_regret_ge` loses at least `(n − 2) / 16` in `n` rounds |
+| Any other rule | `Bandit.exists_regret_ge`: some bandit costs it at least `√(\|A\| n) / 24` |
+
+The bound for Thompson sampling is an average over the prior. The bounds for UCB1 hold for each
+parameter and use no prior. All of them assume one play at a time, with the result seen before the
+next play, and chances that do not change over time. Several plays before the results arrive are
+not covered.
 
 ## Updating beliefs
 
@@ -90,5 +96,5 @@ for regression with censored values and learned variances.
 - The closed forms of the steps for learned variances and censored observations, and the
   convergence conditions for a sampler that uses them.
 - Orders and time windows, which are not matroid constraints.
-- Thompson sampling with infinitely many parameters or results, or with delayed results.
+- Thompson sampling with infinitely many parameters or results, or bandits with delayed results.
 - Whether the model is right.

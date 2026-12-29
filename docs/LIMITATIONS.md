@@ -5,6 +5,10 @@
   conditions must be verified for each sampler.
 - `Design/Thompson.lean` treats finitely many parameters, arms and results, with rewards in
   `[0, 1]`. The regret is an average over the prior, not a bound for each parameter.
+- `Bandit/` treats finitely many arms and results, with rewards in `[0, 1]` that are
+  independent and equally distributed over time. `n` is a fixed number of rounds. The constants
+  are not the best known, and the lower bound is the minimax one, not the one of Lai and Robbins
+  for a fixed bandit.
 - `x / 0 = 0` in Lean, so `Finite.posterior` is the zero function when the evidence is
   zero. Theorems that need a positive evidence say so, and
   `not_isPMF_posterior_of_evidence_eq_zero` states what happens otherwise.

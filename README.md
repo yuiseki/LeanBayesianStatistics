@@ -14,10 +14,11 @@ where they overlap:
 | --- | --- | --- |
 | `Finite/` | `BayesianStatistics.Finite` | posterior and evidence, sequential and batch updating, conditional independence, provenance and fusion of evidence, Brier score, hidden Markov filtering and smoothing, beliefs in hypotheses, logarithmic score |
 | `Design/` | `BayesianStatistics.Design` | Thompson sampling, entropy and mutual information, expected information of experiments, submodularity and greedy selection, constrained design, value of information |
+| `Bandit/` | `BayesianStatistics.Bandit` | multi-armed bandits: regret decomposition, UCB1, the minimax lower bound, rules on beliefs as policies |
 | `Computation/` | `BayesianStatistics.Finite` | finite Markov chains, convergence in total variation, Metropolis–Hastings, Gibbs sampling, perturbation bounds, hard constraints |
 | `General/` | `BayesianStatistics.General` | statistical experiments and identifiability, Bayes' formula at atoms, filtering with kernels, Bayes estimation under squared error, conditional laws of `g(Y) + R`, beta–binomial and gamma–Poisson updating, Gibbs sampling and data augmentation, convergence of samplers |
 | `Gaussian/` | `BayesianStatistics.Gaussian` | covariance matrices, conditioning, zeros of the precision matrix, the linear Gaussian model, shrinkage, a Gibbs sampler on an unbounded space |
-| `Counterexamples/` | `BayesianStatistics.Counterexamples` | counting evidence twice, shared sources, wrong models, chains that do not converge, hypotheses without diminishing returns, always playing the favourite arm |
+| `Counterexamples/` | `BayesianStatistics.Counterexamples` | counting evidence twice, shared sources, wrong models, chains that do not converge, hypotheses without diminishing returns, always playing the favourite arm, greedy play |
 
 ## Main theorems
 
@@ -61,6 +62,19 @@ Thompson sampling:
 - `Design.regret_sq_le_information`: a round that loses much also teaches much.
 - `Counterexamples.favourite_regret`: always playing the arm that is most probably the best
   can lose the same amount in every round.
+
+Multi-armed bandits, for policies that may use the whole history:
+
+- `Bandit.regret_eq_sum_gap`: the regret is the sum over the arms of the gap times the
+  expected number of plays.
+- `Bandit.ucb_regret_le`, `Bandit.ucb_regret_le_sqrt`: the regret of UCB1 grows like
+  `log n` for fixed gaps, and is at most `√(8 |A| n log n) + 7/2 |A|` for all gaps.
+- `Bandit.exists_regret_ge`: for `2 ≤ |A| ≤ n`, every policy has a bandit on which it
+  loses at least `√(|A| n) / 24`.
+- `Bandit.cumRegret_eq_sum_regret`, `Bandit.cumRegret_ge`: rules on beliefs are policies, and
+  Thompson sampling is optimal up to a factor of order `√(log |A|)`.
+- `Counterexamples.greedy_regret_ge`: playing the arm with the best average so far can lose a
+  constant amount in every round.
 
 Gibbs sampling on general spaces:
 

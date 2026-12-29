@@ -63,4 +63,13 @@ example {Θ ι β : Type*} [Fintype Θ] [Fintype ι] [DecidableEq ι] [Fintype �
     (1 - Real.exp (-1)) * Design.expectedInfo p L O ≤ Design.expectedInfo p L G :=
   Design.expectedInfo_greedy_bound hp hL hG (by omega) (by omega)
 
+/-- UCB1 on three coins with unknown chances: after a million rounds at most this much is lost,
+whatever the chances. -/
+example {l : Fin 3 → Bool → ℝ} (hl : ∀ a, Finite.IsPMF (l a)) :
+    Bandit.regret (Bandit.ucb Bandit.coinReward) l Bandit.coinReward 1000000 ≤
+      √(8 * 3 * 1000000 * Real.log 1000000) + 7 / 2 * 3 := by
+  have h := Bandit.ucb_regret_le_sqrt Bandit.isPolicy_ucb Bandit.isUCB_ucb hl
+    (r := Bandit.coinReward) (fun y => by cases y <;> simp [Bandit.coinReward]) 1000000
+  simpa using h
+
 end BayesianStatistics.Examples

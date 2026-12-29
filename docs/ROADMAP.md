@@ -10,4 +10,6 @@ Known mathematics only. Nothing here is proved yet.
 5. **Kalman filter**: iterate `Gaussian.posterior_linearObservation` along
    `General.filterStep`.
 6. **Asymptotics**: posterior consistency for finite parameter spaces.
-7. **Information on general spaces**: connect `Design.mutualInfo` with Mathlib's `klDiv`.
+7. **Bandits**: adversarial rewards (EXP3), the asymptotic lower bound of Lai and Robbins,
+   delayed and batched results, linear bandits, the Gittins index, best-arm identification.
+8. **Information on general spaces**: connect `Design.mutualInfo` with Mathlib's `klDiv`.

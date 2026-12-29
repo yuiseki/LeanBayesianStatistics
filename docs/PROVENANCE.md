@@ -47,13 +47,15 @@ not dependencies. Later changes in the originals are not followed automatically.
 
 ## New in this library
 
-`Design/`, `Counterexamples/Design.lean`, `Counterexamples/Thompson.lean`,
+`Bandit/`, `Design/`, `Counterexamples/Design.lean`, `Counterexamples/Thompson.lean`,
+`Counterexamples/Greedy.lean`,
 `Finite/Belief.lean`, `Finite/Pinsker.lean`, `General/Conjugate.lean`, `General/Gibbs.lean`,
 `General/Ergodic.lean`, `Gaussian/Shrinkage.lean` and `Gaussian/GibbsSampler.lean` were
 written here. The results are classical: Shannon's
 inequalities, Lindley's information of an experiment (1956), the greedy bounds of Nemhauser,
 Wolsey and Fisher (1978), the value of information of Raiffa and Schlaifer (1961), the
-regret bound of Russo and Van Roy (2016), and Harris' theorem in the proof of Hairer and
+regret bound of Russo and Van Roy (2016), UCB1 of Auer, Cesa-Bianchi and Fischer (2002), the
+bandit lower bound of Auer, Cesa-Bianchi, Freund and Schapire (2002), and Harris' theorem in the proof of Hairer and
 Mattingly (2011).
 
 ## Changes

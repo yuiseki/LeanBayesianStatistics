@@ -1,3 +1,7 @@
+import LeanBayesianStatistics.Bandit.LowerBound
+import LeanBayesianStatistics.Bandit.Play
+import LeanBayesianStatistics.Bandit.Prior
+import LeanBayesianStatistics.Bandit.UCB
 import LeanBayesianStatistics.Computation.Aperiodic
 import LeanBayesianStatistics.Computation.Convergence
 import LeanBayesianStatistics.Computation.Gibbs
@@ -9,6 +13,7 @@ import LeanBayesianStatistics.Computation.ProposeAccept
 import LeanBayesianStatistics.Computation.Support
 import LeanBayesianStatistics.Counterexamples.Design
 import LeanBayesianStatistics.Counterexamples.DoubleCounting
+import LeanBayesianStatistics.Counterexamples.Greedy
 import LeanBayesianStatistics.Counterexamples.Limits
 import LeanBayesianStatistics.Counterexamples.Provenance
 import LeanBayesianStatistics.Counterexamples.Thompson
