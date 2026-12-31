@@ -18,6 +18,7 @@ import LeanBayesianStatistics.Counterexamples.Design
 import LeanBayesianStatistics.Counterexamples.DoubleCounting
 import LeanBayesianStatistics.Counterexamples.Greedy
 import LeanBayesianStatistics.Counterexamples.Limits
+import LeanBayesianStatistics.Counterexamples.MovingClaim
 import LeanBayesianStatistics.Counterexamples.Provenance
 import LeanBayesianStatistics.Counterexamples.Thompson
 import LeanBayesianStatistics.Design.Batch
@@ -31,6 +32,7 @@ import LeanBayesianStatistics.Finite.Belief
 import LeanBayesianStatistics.Finite.ConditionalIndependence
 import LeanBayesianStatistics.Finite.Evidence
 import LeanBayesianStatistics.Finite.Filter
+import LeanBayesianStatistics.Finite.Monitoring
 import LeanBayesianStatistics.Finite.Normalize
 import LeanBayesianStatistics.Finite.Pinsker
 import LeanBayesianStatistics.Finite.Posterior
@@ -50,5 +52,6 @@ import LeanBayesianStatistics.General.Experiment
 import LeanBayesianStatistics.General.Filtering
 import LeanBayesianStatistics.General.Gibbs
 import LeanBayesianStatistics.General.Posterior
+import LeanBayesianStatistics.General.SamplingError
 import LeanBayesianStatistics.General.SquaredError
 import LeanBayesianStatistics.General.Translation

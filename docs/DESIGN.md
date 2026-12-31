@@ -90,6 +90,13 @@ forecasts for small `n`.
 | Updating one result at a time, or on all at once | `Finite.updateAll_eq_posterior_prod`, `Finite.updateAll_perm` |
 | The belief in a hypothesis as the share of draws for which it holds | `Finite.belief`; it stays the same on average by `Finite.sum_evidence_mul_belief` |
 | Discarding at a belief of at most `ε`, adopting at `1 − ε` or more | `Finite.discard_error`, `Finite.adopt_error` |
+| Looking after every result and stopping when a threshold is passed | the same error bounds for every stopping rule: `Finite.stopped_adopt_error`, `Finite.stopped_discard_error` |
+| How often a false hypothesis is ever adopted, over the whole study | at most `ε / (1 − ε)` times its prior odds: `Finite.ever_adopt_false_le` |
+| Comparing the belief with that of the last look | the change is learning only if the hypothesis is the same set of parameters: `Finite.stopped_belief`; otherwise `Counterexamples.belief_jumps` |
+| Evaluating a claim on imagined items first and on the real items later | the belief at one time is sound, but comparisons over time and the first wording are not: `Counterexamples.original_claim_false` |
+| The share of `n` independent draws instead of the belief, for `m` hypotheses | off by `δ` with probability at most `2 m exp(−2 n δ²)`: `General.any_share_error_le` |
+| Draws of a Markov chain with correlations falling like `ρ^k` | `(1 + ρ) / (1 − ρ)` times as many draws: `General.correlated_mean_error_le` |
+| Acting on a computed belief that is off by at most `δ` | the error grows from `ε` to at most `ε + δ`: `Finite.approx_adopt_error`, `Finite.approx_discard_error` |
 | Comparing forecasts by the logarithmic score | `Finite.expected_logScore_le` |
 | Success counts with a beta prior, event counts with a gamma prior | `General.posterior_binomial_beta`, `General.posterior_poisson_gamma` |
 | Cumulative counts instead of daily increments | `General.posterior_binomial_beta_two`, `General.posterior_poisson_gamma_two` |
@@ -111,8 +118,8 @@ for regression with censored values and learned variances.
 
 ## Not covered
 
-- Sampling error. Programs replace the belief by posterior draws; the theorems are about the
-  belief itself.
+- Sampling error in the choice of experiments. It is covered for beliefs only, and for Markov
+  chains under an assumed decay of the covariances and draws with the right mean.
 - The closed forms of the steps for learned variances and censored observations, and the
   convergence conditions for a sampler that uses them.
 - Orders and time windows, which are not matroid constraints.
